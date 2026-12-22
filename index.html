@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menu Layanan Driver</title>
+
+<link rel="stylesheet" href="stylecustomer.css">
+</head>
+
+<body>
+
+<header class="header">
+
+    <div class="header-top">
+        <div class="logo">LAYANAN DRIVER</div>
+
+        <div class="header-actions">
+            <!-- Tombol Ganti Tema -->
+            <button id="themeToggle" class="theme-toggle" aria-label="Ganti Mode Tema">
+                <span id="themeIcon">
+                    <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </span>
+                <span id="themeText">Mode Gelap</span>
+            </button>
+
+            <!-- Tombol Ikon Gambar Khusus Musik (Pojok Kanan Atas) -->
+            <button id="musicToggleBtn" class="music-toggle-btn" aria-label="Buka Pemutar Musik" title="Pemutar Musik">
+                <img
+                    src="https://raw.githubusercontent.com/webdrivershopeefood/Web-Driver-ShopeeFood/refs/heads/main/PiringMusic.png"
+                    alt="Ikon Musik"
+                    id="musicTopIconImg"
+                >
+            </button>
+        </div>
+    </div>
+
+    <div class="profile">
+
+        <!-- VIDEO PROFIL -->
+        <video
+            class="profile-image"
+            src="https://raw.githubusercontent.com/webdrivershopeefood/Web-Driver-ShopeeFood/refs/heads/main/VideoProfile.mp4"
+            autoplay
+            muted
+            loop
+            playsinline
+            webkit-playsinline
+            disablepictureinpicture
+            controlslist="nodownload noplaybackrate nofullscreen"
+            oncontextmenu="return false;"
+        ></video>
+
+        <div class="profile-info">
+            <div class="role">Kurir dan Developer Web ini</div>
+            <h2>Pandu Zalfa Pradana</h2>
+            <p>Kota Cirebon | Jawa Barat</p>
+        </div>
+    </div>
+
+    <div class="welcome">
+        <h1>Selamat Datang!</h1>
+        <p>
+            Nikmati berbagai kemudahan layanan dalam satu website.
+            Pilih fitur yang kamu butuhkan di bawah ini.
+        </p>
+
+        <div class="status">
+            <span class="status-dot"></span>
+            Semua layanan tersedia
+        </div>
+
+        <!-- Tombol Nama Pengguna (Klik untuk ubah nama) -->
+        <button id="openUserModalBtn" class="user-badge" title="Klik untuk ubah Nama">
+            👤 <span id="activeUserDisplay">Tamu</span>
+        </button>
+    </div>
+
+</header>
+
+<!-- Popup Mengambang Pemutar Musik -->
+<div id="musicPopup" class="music-popup" role="region" aria-label="Kontrol Pemutar Musik">
+    <div class="music-popup-header">
+        <img
+            src="https://placehold.co/100x100/EE4D2D/FFFFFF?text=♪"
+            alt="Cover Musik"
+            class="music-popup-cover"
+            id="musicPopupCover"
+        >
+        <div class="music-popup-info">
+            <div class="music-label">Sedang Diputar</div>
+            <h4 id="musicTitleDisplay">Nama Lagu 1</h4>
+        </div>
+        <button id="musicCloseBtn" class="music-close-btn" aria-label="Tutup Popup Musik">✕</button>
+    </div>
+
+    <!-- Masukkan link YouTube atau link file audio/video langsung -->
+    <div class="music-url-group">
+        <input
+            type="url"
+            id="musicUrlInput"
+            class="music-url-input"
+            placeholder="Tempel link musik / YouTube..."
+            autocomplete="off"
+            aria-label="Link musik atau video"
+        >
+        <button type="button" id="musicLoadBtn" class="music-load-btn">Putar Link</button>
+    </div>
+
+    <!-- Tombol dan daftar riwayat link musik -->
+    <div class="music-history-area">
+        <button type="button" id="musicHistoryToggle" class="music-history-toggle" aria-expanded="false">
+            <img id="musicHistoryIcon" src="https://raw.githubusercontent.com/webdrivershopeefood/Web-Driver-ShopeeFood/refs/heads/main/ListMusic.png" alt="">
+            <span>ListMusic</span>
+            <span id="musicHistoryCount" class="music-history-count">0</span>
+        </button>
+        <div id="musicHistoryPanel" class="music-history-panel" hidden>
+            <div class="music-history-heading">Link yang pernah diputar</div>
+            <div id="musicHistoryList" class="music-history-list"></div>
+        </div>
+    </div>
+
+    <!-- Bar Durasi Musik -->
+    <div class="music-control-group">
+        <input
+            type="range"
+            id="musicSeekBar"
+            class="music-slider"
+            min="0"
+            max="100"
+            value="0"
+            step="0.1"
+            aria-label="Durasi Musik"
+        >
+        <div class="music-time-row">
+            <span id="musicCurrentTime">00:00</span>
+            <span id="musicTotalDuration">00:00</span>
+        </div>
+    </div>
+
+    <!-- Tombol Navigasi Musik Bawaan -->
+    <div class="music-buttons">
+        <button id="musicPrevBtn" class="music-btn" title="Lagu Sebelumnya">⏮</button>
+        <button id="musicPlayPauseBtn" class="music-btn music-btn-play" title="Putar / Jeda">▶</button>
+        <button id="musicNextBtn" class="music-btn" title="Lagu Berikutnya">⏭</button>
+    </div>
+
+    <!-- Bar Volume Musik (Independen 0% - 100%, Default 50%) -->
+    <div class="music-control-group" style="margin-bottom: 0;">
+        <div class="music-volume-header">
+            <span>Volume Musik</span>
+            <span id="musicVolumePercent">50%</span>
+        </div>
+        <input
+            type="range"
+            id="musicVolumeBar"
+            class="music-slider"
+            min="0"
+            max="100"
+            value="50"
+            step="1"
+            aria-label="Volume Musik"
+        >
+    </div>
+
+    <div id="musicStatusHint" class="music-hint">Lagu bawaan web siap diputar.</div>
+    <div id="youtubePlayerContainer" class="youtube-player-container" aria-hidden="true"></div>
+</div>
+
+<!-- Elemen Audio Tersembunyi -->
+<audio id="bgAudioPlayer" preload="metadata"></audio>
+<video id="bgVideoPlayer" preload="metadata" playsinline class="hidden-media"></video>
+
+<!-- Popup Input Nama -->
+<div id="connectionModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h2 id="modalTitle">Selamat Datang!</h2>
+            <p>Silakan masukkan nama kamu terlebih dahulu sebelum menggunakan layanan.</p>
+        </div>
+
+        <form id="connectionForm">
+            <div class="form-group">
+                <label for="inputUserName">Nama Kamu</label>
+                <input type="text" id="inputUserName" placeholder="Masukkan nama kamu..." autocomplete="off">
+            </div>
+
+            <div id="formError" class="error-msg">Harap isi Nama Kamu terlebih dahulu!</div>
+
+            <button type="submit" class="btn-connect">Lanjutkan</button>
+        </form>
+    </div>
+</div>
+
+<main class="content">
+
+    <div class="section-title">
+        <h2>Menu Layanan</h2>
+        <span>8 fitur tersedia</span>
+    </div>
+
+    <div class="menu-grid">
+
+        <a href="qris.html" class="menu-item">
+            <img class="menu-image"
+            src="https://raw.githubusercontent.com/webdrivershopeefood/Web-Driver-ShopeeFood/refs/heads/main/PembayaranQRIS.png"
+            alt="Pembayaran QRIS"
+            onerror="this.src='https://placehold.co/300x180/EE4D2D/FFFFFF?text=Pembayaran+QRIS'">
+            <h3>Pembayaran QRIS</h3>
+            <p>Lakukan pembayaran layanan dengan mudah melalui QRIS.</p>
+        </a>
+
+        <a href="#" class="menu-item">
+            <img class="menu-image"
+            src="https://raw.githubusercontent.com/webdrivershopeefood/Web-Driver-ShopeeFood/refs/heads/main/KirimLokasi.png"
+            alt="Kirim Lokasi"
+            onerror="this.src='https://placehold.co/300x180/EE4D2D/FFFFFF?text=Lokasi'">
+            <h3>Kirim Lokasi</h3>
+            <p>Atur titik lokasi saat ini melalui peta, lengkapi detail alamat dan ketahui biaya tambahan berdasarkan jarak.</p>
+        </a>
+
+        <a href="#" class="menu-item">
+            <img class="menu-image"
+            src="https://raw.githubusercontent.com/webdrivershopeefood/Web-Driver-ShopeeFood/refs/heads/main/BarangTambahanOffline.png"
+            alt="Barang Tambahan Offline"
+            onerror="this.src='https://placehold.co/300x180/EE4D2D/FFFFFF?text=Tambahan'">
+            <h3>Barang Tambahan Offline</h3>
+            <p>Minta kurir membelikan barang tambahan dengan biaya jasa Rp2.000 per item, di luar harga barang.</p>
+        </a>
+
+        <a href="#" class="menu-item">
+            <img class="menu-image"
+            src="https://raw.githubusercontent.com/webdrivershopeefood/Web-Driver-ShopeeFood/refs/heads/main/PrioritasAntrian.png"
+            alt="Prioritas Antrian"
+            onerror="this.src='https://placehold.co/300x180/EE4D2D/FFFFFF?text=Prioritas'">
+            <h3>Prioritas Antrian</h3>
+            <p>Gunakan layanan prioritas khusus dengan biaya tambahan Rp5.000 untuk membantu mempercepat pesanan.</p>
+        </a>
+
+        <a href="#" class="menu-item">
+            <img class="menu-image"
+            src="https://raw.githubusercontent.com/webdrivershopeefood/Web-Driver-ShopeeFood/refs/heads/main/TipDriver.png"
+            alt="Tip Driver"
+            onerror="this.src='https://placehold.co/300x180/EE4D2D/FFFFFF?text=Uang+Tip'">
+            <h3>Tip Driver</h3>
+            <p>Berikan apresiasi kepada kurir dengan nominal tip pilihanmu. Minimal pemberian tip Rp1.000.</p>
+        </a>
+
+        <a href="#" class="menu-item">
+            <img class="menu-image"
+            src="https://raw.githubusercontent.com/webdrivershopeefood/Web-Driver-ShopeeFood/refs/heads/main/JadikanDriverOffline.png"
+            alt="Jadikan Driver Offline"
+            onerror="this.src='https://placehold.co/300x180/EE4D2D/FFFFFF?text=Driver+Offline'">
+            <h3>Jadikan Driver Offline</h3>
+            <p>Gunakan fitur ini untuk menjadi driver offline, anda bisa menyesuaikan ongkir yang di sepakati kedua pihak.</p>
+        </a>
+
+        <a href="https://wa.me/62881023390015?text=Halo%20saya%20customer%20Shopee%20Food"
+           class="menu-item"
+           target="_blank"
+           rel="noopener noreferrer">
+            <img class="menu-image"
+            src="https://raw.githubusercontent.com/webdrivershopeefood/Web-Driver-ShopeeFood/refs/heads/main/WhatsApp.png"
+            alt="WhatsApp"
+            onerror="this.src='https://placehold.co/300x180/25D366/FFFFFF?text=WhatsApp'">
+            <h3>WhatsApp</h3>
+            <p>Hubungi kami secara langsung melalui WhatsApp untuk mendapatkan bantuan dan informasi.</p>
+        </a>
+
+        <a href="#" class="menu-item">
+            <img class="menu-image"
+            src="https://raw.githubusercontent.com/webdrivershopeefood/Web-Driver-ShopeeFood/refs/heads/main/GameOffline.png"
+            alt="Game Offline"
+            onerror="this.src='https://placehold.co/300x180/EE4D2D/FFFFFF?text=Game'">
+            <h3>Game Offline</h3>
+            <p>Nikmati berbagai permainan offline buatan kami untuk menemani waktu menunggu agar tidak membosankan.</p>
+        </a>
+
+    </div>
+
+</main>
+
+<footer>
+    © 2026 Layanan Driver. Semua Hak Dilindungi.
+</footer>
+
+<!-- YouTube IFrame API diperlukan untuk memutar link YouTube -->
+<script src="https://www.youtube.com/iframe_api"></script>
+<script src="config.js"></script>
+<script src="maincustomer.js"></script>
+
+</body>
+</html>
